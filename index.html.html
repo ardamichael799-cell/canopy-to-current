@@ -1,0 +1,484 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Canopy to Current</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one long scroll from sky to riverbed. Dark teal hero with a layered canopy, then light sections that step down through the forest layers to the water. */
+:root {
+  --bg: #EDF1EB;
+  --surface: #FAFCF8;
+  --ink: #0F1F1A;
+  --muted: #475C53;
+  --line: #C6D3C9;
+  --water: #0E5A66;
+  --leaf: #2C7A3A;
+  --sun: #B7791A;
+  --alert: #B83C0E;
+  --hero-top: #0A2A2E;
+  --hero-bot: #1B5C54;
+  --hero-ink: #F1F6EF;
+  --far: #14473F;
+  --mid: #0D342F;
+  --near: #082421;
+  --river: #4B97A6;
+  --glow: #F2C14E;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1612; --surface: #13231E; --ink: #E5EFE8; --muted: #9DB4AA; --line: #243A31;
+    --water: #63C3CF; --leaf: #74C27A; --sun: #F0B93A; --alert: #F28C5E;
+    --hero-top: #061A1C; --hero-bot: #123F3A; --far: #0E3530; --mid: #092622; --near: #051917;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1612; --surface: #13231E; --ink: #E5EFE8; --muted: #9DB4AA; --line: #243A31;
+  --water: #63C3CF; --leaf: #74C27A; --sun: #F0B93A; --alert: #F28C5E;
+  --hero-top: #061A1C; --hero-bot: #123F3A; --far: #0E3530; --mid: #092622; --near: #051917;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--water); }
+.wrap { max-width: 68rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--font-data); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); }
+section { padding-block: 4.5rem; }
+section h2 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; max-width: 22ch; }
+.lede { color: var(--muted); max-width: 62ch; margin-top: 1rem; font-size: 1.125rem; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 3px; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.25rem; min-height: 3.5rem; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 1.1rem; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: .95rem; white-space: nowrap; padding-block: .5rem; }
+.top nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { position: relative; background: linear-gradient(180deg, var(--hero-top), var(--hero-bot)); color: var(--hero-ink); overflow: hidden; }
+.hero .wrap { position: relative; z-index: 2; padding-block: 5rem 13rem; }
+.hero .eyebrow { color: var(--glow); }
+.hero h1 { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 800; line-height: .95; margin-top: 1rem; }
+.hero p.sub { font-size: clamp(1.15rem, 2.6vw, 1.5rem); max-width: 34ch; margin-top: 1.25rem; font-family: var(--font-display); font-weight: 500; }
+.hero p.more { max-width: 56ch; margin-top: 1rem; opacity: .86; }
+.btn { display: inline-block; margin-top: 1.75rem; background: var(--glow); color: #1B1405; font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: 999px; }
+.btn:hover { filter: brightness(1.07); }
+.hero svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 12rem; z-index: 1; display: block; }
+.facts { background: var(--surface); border-bottom: 1px solid var(--line); }
+.facts .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-block: 1.6rem; }
+.fact b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1; }
+.fact span { color: var(--muted); font-size: .92rem; }
+
+/* numbers */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
+.stat { border-top: 3px solid var(--water); padding-top: .9rem; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1; letter-spacing: -.02em; }
+.stat p { color: var(--muted); margin-top: .6rem; }
+
+/* layers */
+.layers { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; margin-top: 2.5rem; align-items: start; }
+.stack { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stack button { all: unset; box-sizing: border-box; cursor: pointer; padding: 1rem; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); background: var(--c); color: var(--ink); }
+.stack button:last-child { border-bottom: 0; }
+.stack button strong { font-family: var(--font-display); font-size: 1.1rem; }
+.stack button small { font-family: var(--font-data); font-size: .75rem; color: var(--muted); }
+.stack button[aria-selected="true"] { box-shadow: inset 6px 0 0 var(--ink); }
+.stack button:focus-visible { outline-offset: -4px; }
+.stack button:nth-child(1) { --c: color-mix(in srgb, var(--leaf) 12%, var(--surface)); min-height: 5rem; }
+.stack button:nth-child(2) { --c: color-mix(in srgb, var(--leaf) 28%, var(--surface)); min-height: 7rem; }
+.stack button:nth-child(3) { --c: color-mix(in srgb, var(--leaf) 45%, var(--surface)); min-height: 5.5rem; }
+.stack button:nth-child(4) { --c: color-mix(in srgb, var(--sun) 28%, var(--surface)); min-height: 4rem; }
+.stack button:nth-child(5) { --c: color-mix(in srgb, var(--water) 38%, var(--surface)); min-height: 5.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.75rem; min-width: 0; }
+.panel h3 { font-size: 1.8rem; font-weight: 800; }
+.panel .depth { font-family: var(--font-data); font-size: .85rem; color: var(--sun); margin-top: .4rem; }
+.panel p { margin-top: 1rem; max-width: 56ch; }
+.panel ul { margin: 1.1rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.panel li + li { margin-top: .35rem; }
+
+/* pressures */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.1rem; margin-top: 2.5rem; }
+.card { all: unset; box-sizing: border-box; cursor: pointer; display: block; perspective: 1000px; }
+.card:focus-visible .face.front { outline: 3px solid var(--water); outline-offset: 3px; }
+.inner { display: grid; transition: transform .6s; transform-style: preserve-3d; }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; padding: 1.4rem; min-height: 15rem; display: flex; flex-direction: column; justify-content: space-between; }
+.front { background: var(--surface); border: 1px solid var(--line); }
+.back { background: var(--water); color: #fff; transform: rotateY(180deg); justify-content: flex-start; gap: .7rem; }
+:root[data-theme="dark"] .back { color: #04191C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back { color: #04191C; } }
+.card[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+@media (hover: hover) { .card:hover .inner { transform: rotateY(180deg); } }
+.face h3 { font-size: 1.4rem; font-weight: 700; }
+.face svg { width: 3.2rem; height: 3.2rem; color: var(--water); }
+.flip { font-family: var(--font-data); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.back h3 { font-size: 1.15rem; }
+.back p { font-size: 1rem; }
+
+/* trend chart */
+.chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; margin-top: 2.5rem; }
+.chartbox svg { width: 100%; height: auto; display: block; }
+.chartbox .t { fill: var(--muted); font-family: var(--font-data); font-size: 12px; }
+.chartbox .tv { fill: var(--ink); font-family: var(--font-data); font-size: 12px; font-weight: 500; }
+.chartbox .grid { stroke: var(--line); stroke-width: 1; }
+.b-hi { fill: var(--alert); } .b-lo { fill: var(--leaf); } .b-mid { fill: var(--water); }
+.note { color: var(--muted); font-size: .92rem; margin-top: .9rem; max-width: 70ch; }
+.gauge { margin-top: 2.5rem; }
+.gauge h3 { font-size: 1.4rem; font-weight: 700; }
+.track { position: relative; height: 2.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; margin-top: 1.1rem; overflow: hidden; }
+.track .lost { position: absolute; inset: 0 auto 0 0; width: 60%; background: var(--water); }
+.track .zone { position: absolute; inset: 0 auto 0 66.67%; width: 16.67%; background: repeating-linear-gradient(45deg, var(--alert) 0 6px, transparent 6px 12px); }
+.scale { display: flex; justify-content: space-between; font-family: var(--font-data); font-size: .75rem; color: var(--muted); margin-top: .4rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .92rem; color: var(--muted); margin-top: .8rem; }
+.legend i { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; margin-right: .4rem; }
+
+/* places */
+.pbar { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.arrows { display: flex; gap: .5rem; }
+.arrows button { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+.arrows button:hover { border-color: var(--water); }
+.rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2rem; padding-bottom: 1rem; scrollbar-width: thin; }
+.slide { flex: 0 0 min(21rem, 84%); min-width: 0; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.slide .art { height: 8rem; background: linear-gradient(135deg, var(--a), var(--b)); position: relative; }
+.slide .art span { position: absolute; left: 1rem; bottom: .8rem; font-family: var(--font-data); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.slide .body { padding: 1.2rem; display: flex; flex-direction: column; gap: .6rem; }
+.slide h3 { font-size: 1.35rem; font-weight: 700; }
+.slide p { color: var(--muted); font-size: 1rem; }
+.slide .where { font-family: var(--font-data); font-size: .78rem; color: var(--sun); }
+
+/* flying rivers */
+.rain { background: var(--hero-top); color: var(--hero-ink); }
+.rain .eyebrow { color: var(--glow); }
+.rain h2 { max-width: 18ch; }
+.rain .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin-top: 2.2rem; }
+.rain .cols div { border-top: 2px solid var(--glow); padding-top: .8rem; }
+.rain .cols h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+.rain .cols p { opacity: .85; }
+
+/* solutions */
+.moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem; margin-top: 2.5rem; }
+.move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem; }
+.move .tag { font-family: var(--font-data); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf); }
+.move h3 { font-size: 1.3rem; font-weight: 700; margin-top: .5rem; }
+.move p { color: var(--muted); margin-top: .6rem; }
+.proof { margin-top: 3.5rem; }
+.proof > h3 { font-size: 1.7rem; font-weight: 800; }
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.1rem; margin-top: 1.4rem; }
+.case { border-left: 4px solid var(--leaf); background: var(--surface); padding: 1.3rem 1.4rem; border-radius: 0 10px 10px 0; }
+.case .big { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1.05; color: var(--leaf); }
+.case .cap { font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
+.case h4 { font-family: var(--font-display); font-size: 1.2rem; margin: .8rem 0 .4rem; }
+.case p { color: var(--muted); font-size: 1rem; }
+.case .keep { margin-top: .7rem; color: var(--ink); font-size: .95rem; }
+
+/* sources */
+.sources ol { padding-left: 1.3rem; color: var(--muted); max-width: 70ch; }
+.sources li + li { margin-top: .6rem; }
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: .95rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  section { padding-block: 3.25rem; }
+  .layers { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { padding-block: 3.5rem 11rem; }
+  .hero svg { height: 9rem; }
+  .facts .wrap { gap: .6rem; }
+  .fact span { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .inner { transition: none; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Canopy to Current</a>
+    <nav aria-label="Sections">
+      <a href="#numbers">Numbers</a>
+      <a href="#layers">Layers</a>
+      <a href="#pressures">Pressures</a>
+      <a href="#trend">Trend</a>
+      <a href="#places">Places</a>
+      <a href="#rain">Rain</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Biodiversity in the Amazon Basin</p>
+    <h1>Canopy to Current</h1>
+    <p class="sub">The largest rainforest on Earth is close to a line it cannot cross back from.</p>
+    <p class="more">From the tops of emergent trees to the flooded forest under the river, the Amazon holds a tenth of the world's known species. These are the numbers, the pressures, and what has already worked.</p>
+    <a class="btn" href="#numbers">See the numbers</a>
+  </div>
+  <svg viewBox="0 0 1200 192" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="930" cy="62" r="70" fill="var(--glow)" opacity=".14"/>
+    <circle cx="930" cy="62" r="34" fill="var(--glow)" opacity=".85"/>
+    <g id="far" fill="var(--far)"></g>
+    <g id="mid" fill="var(--mid)"></g>
+    <path d="M0 160 C 220 132, 420 178, 700 150 S 1060 134, 1200 152 L1200 192 L0 192Z" fill="var(--river)" opacity=".9"/>
+    <g id="near" fill="var(--near)"></g>
+  </svg>
+</div>
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>9</b><span>countries share the basin</span></div>
+    <div class="fact"><b>~47M</b><span>people live in the Amazon</span></div>
+    <div class="fact"><b>400+</b><span>Indigenous peoples</span></div>
+  </div>
+</div>
+
+<section id="numbers">
+  <div class="wrap">
+    <p class="eyebrow">The basin in numbers</p>
+    <h2>More life per hectare than almost anywhere</h2>
+    <p class="lede">Scale is the first thing to grasp. The Amazon basin covers roughly seven million square kilometres, and its rivers and forests are tied together.</p>
+    <div class="stats">
+      <div class="stat"><b>~10%</b><p>of all known species on Earth live in the Amazon basin.</p></div>
+      <div class="stat"><b>~16,000</b><p>estimated tree species, out of roughly 390 billion individual trees.</p></div>
+      <div class="stat"><b>2,400+</b><p>fish species, more than any other river system on the planet.</p></div>
+      <div class="stat"><b>~1 in 5</b><p>litres of fresh river water that reach the world's oceans come out of the Amazon River.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="layers" style="background: var(--surface); border-block: 1px solid var(--line);">
+  <div class="wrap">
+    <p class="eyebrow">Five floors, one forest</p>
+    <h2>Where the life actually sits</h2>
+    <p class="lede">Different animals live at different heights, and many never leave their layer. Select a layer to see what lives there.</p>
+    <div class="layers">
+      <div class="stack" role="tablist" aria-label="Forest layers" aria-orientation="vertical" id="stack"></div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pressures">
+  <div class="wrap">
+    <p class="eyebrow">Six pressures, one pattern</p>
+    <h2>Each pressure feeds the next</h2>
+    <p class="lede">Roads bring cattle, cattle bring fire, and a drier forest burns more easily. Hover, focus or tap a card to see what sits behind it.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="trend" style="background: var(--surface); border-block: 1px solid var(--line);">
+  <div class="wrap">
+    <p class="eyebrow">Brazilian Amazon, 2004 to 2022</p>
+    <h2>Deforestation fell by more than 80%, then climbed back</h2>
+    <p class="lede">Annual clearing in the Brazilian Legal Amazon peaked in 2004 and dropped sharply for eight years. It has risen again since 2012.</p>
+    <div class="chartbox">
+      <svg id="chart" viewBox="0 0 640 310" role="img" aria-label="Bar chart of annual deforestation in the Brazilian Legal Amazon in thousand square kilometres: 27.8 in 2004, 12.9 in 2008, 4.6 in 2012, 6.2 in 2015, 7.5 in 2018, 10.1 in 2019, 10.9 in 2020, 13.0 in 2021 and 11.6 in 2022."></svg>
+      <div class="legend"><span><i class="b-hi"></i>Peak year</span><span><i class="b-lo"></i>Lowest year</span><span><i class="b-mid"></i>Other years shown</span></div>
+      <p class="note">Thousand km² cleared per year, PRODES satellite estimates from Brazil's space agency INPE. Selected years shown; later years are published by INPE.</p>
+    </div>
+    <div class="gauge">
+      <h3>How close is the tipping point?</h3>
+      <p class="lede" style="margin-top:.5rem">Researchers have warned that once roughly 20 to 25% of the forest is gone, large parts could shift toward dry savanna. About 17 to 20% has already been lost.</p>
+      <div class="track" role="img" aria-label="Scale from 0 to 30 percent of forest lost. About 18 percent is already lost. The warned tipping zone is 20 to 25 percent."><div class="lost"></div><div class="zone"></div></div>
+      <div class="scale"><span>0%</span><span>10%</span><span>20%</span><span>30% of original forest</span></div>
+      <div class="legend"><span><i style="background:var(--water)"></i>Already lost (approx.)</span><span><i style="background:repeating-linear-gradient(45deg,var(--alert) 0 3px,transparent 3px 6px)"></i>Warned tipping zone, 20 to 25%</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="places">
+  <div class="wrap">
+    <div class="pbar">
+      <div>
+        <p class="eyebrow">Places worth protecting</p>
+        <h2>Six landscapes that show what is at stake</h2>
+      </div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous place">←</button><button type="button" id="next" aria-label="Next place">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Places carousel">
+      <article class="slide"><div class="art" style="--a:#0B2F33;--b:#5B3A1E"><span>Brazil · Blackwater</span></div><div class="body"><h3>Rio Negro</h3><p>A tea-coloured, acidic river fed by forest tannins. Its seasonally flooded igapó forests shelter fish that eat fallen fruit.</p><span class="where">Amazonas, Brazil</span></div></article>
+      <article class="slide"><div class="art" style="--a:#12504A;--b:#4F9A62"><span>Brazil · Várzea</span></div><div class="body"><h3>Mamirauá</h3><p>Over a million hectares of flooded forest, home to the white uakari monkey and to communities who manage arapaima fishing.</p><span class="where">Amazonas, Brazil</span></div></article>
+      <article class="slide"><div class="art" style="--a:#1B3A57;--b:#3E7A4C"><span>Peru · Andes to lowlands</span></div><div class="body"><h3>Manu</h3><p>A protected area that drops from high Andean cloud forest to lowland rainforest, packing many habitats into one landscape.</p><span class="where">Cusco and Madre de Dios, Peru</span></div></article>
+      <article class="slide"><div class="art" style="--a:#17432F;--b:#9C6A1F"><span>Ecuador · Hotspot</span></div><div class="body"><h3>Yasuní</h3><p>Famed for its tree, amphibian and bird diversity. It is also home to Waorani people and to groups living in voluntary isolation.</p><span class="where">Orellana and Pastaza, Ecuador</span></div></article>
+      <article class="slide"><div class="art" style="--a:#26583A;--b:#B8862B"><span>Brazil · Indigenous land</span></div><div class="body"><h3>Xingu</h3><p>A block of Indigenous territories whose standing forest stands out from the soy and pasture surrounding it.</p><span class="where">Mato Grosso, Brazil</span></div></article>
+      <article class="slide"><div class="art" style="--a:#0F3D3A;--b:#2E8A6C"><span>Guyana · Suriname · French Guiana</span></div><div class="body"><h3>The Guiana Shield</h3><p>One of the largest remaining stretches of intact tropical forest, with far lower clearing rates than the southern edge of the basin.</p><span class="where">Northeastern South America</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="rain" id="rain">
+  <div class="wrap">
+    <p class="eyebrow">Flying rivers</p>
+    <h2>The forest makes its own rain</h2>
+    <p class="lede" style="color:inherit;opacity:.86">Trees pull water from the soil and release it as vapour. Air currents carry that moisture across the continent, where it falls again. Cutting forest in one place can dry another.</p>
+    <div class="cols">
+      <div><h3>Rain is recycled</h3><p>A large share of the basin's rainfall comes from moisture the forest itself has already released.</p></div>
+      <div><h3>Dry seasons lengthen</h3><p>Where forest is cleared, the dry season can run longer, which stresses the trees that remain.</p></div>
+      <div><h3>Fire finds a way in</h3><p>Drier, thinner forest burns more easily, and each burn weakens the forest's ability to make rain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <p class="eyebrow">Solutions</p>
+    <h2>It is not too late</h2>
+    <p class="lede">Decline is not destiny. Where policy, money and local people line up, clearing slows and wildlife returns.</p>
+    <div class="moves">
+      <div class="move"><span class="tag">Answers pasture and crops</span><h3>Watch from space, act on the ground</h3><p>Satellite alerts let enforcement teams reach new clearings quickly. Pair them with credit rules that stop funding illegal clearing.</p></div>
+      <div class="move"><span class="tag">Answers weak land rights</span><h3>Secure Indigenous territories</h3><p>Land held by Indigenous peoples typically shows lower deforestation than comparable land around it.</p></div>
+      <div class="move"><span class="tag">Answers overfishing</span><h3>Put communities in charge</h3><p>Local fishing agreements, such as arapaima management in Mamirauá, give people a reason to keep stocks healthy.</p></div>
+      <div class="move"><span class="tag">Answers fire and drought</span><h3>Restore and connect</h3><p>Replanting degraded land and linking protected areas gives wildlife room to move as the climate shifts.</p></div>
+      <div class="move"><span class="tag">Answers shared rivers</span><h3>Cooperate across borders</h3><p>Nine countries share one basin. Fire, water and wildlife do not stop at a boundary line, so planning cannot either.</p></div>
+      <div class="move"><span class="tag">Answers knowledge gaps</span><h3>Count what is there</h3><p>Many Amazon species are still undescribed. Monitoring tells managers where protection is working.</p></div>
+    </div>
+
+    <div class="proof">
+      <h3>Proof it works</h3>
+      <div class="cases">
+        <div class="case"><div class="big">27.8k → 4.6k km²</div><div class="cap">Annual clearing, 2004 to 2012</div><h4>Brazil's eight-year drop</h4><p>Satellite monitoring, enforcement, new protected areas and tighter credit rules cut clearing by more than 80%.</p><p class="keep"><b>Keep in mind:</b> clearing rose again after 2012, reaching 13.0k km² in 2021.</p></div>
+        <div class="case"><div class="big">Fish stocks back</div><div class="cap">Mamirauá, Brazil</div><h4>Arapaima under community rules</h4><p>Villagers agreed fishing limits and policed them together. Stocks of this giant river fish recovered in managed areas.</p><p class="keep"><b>Keep in mind:</b> it works where local enforcement is funded and trusted.</p></div>
+        <div class="case"><div class="big">Standing forest</div><div class="cap">Indigenous territories</div><h4>Recognised land protects forest</h4><p>Studies across the basin find lower clearing inside titled Indigenous lands than in similar areas outside them.</p><p class="keep"><b>Keep in mind:</b> mining and land grabbing still threaten many territories.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sources" id="sources" style="background: var(--surface); border-top: 1px solid var(--line);">
+  <div class="wrap">
+    <p class="eyebrow">Check the work</p>
+    <h2>Sources</h2>
+    <p class="lede">Figures are rounded and some are ranges. Check the sources below for the latest values, especially deforestation after 2022.</p>
+    <ol style="margin-top:1.5rem">
+      <li>Science Panel for the Amazon (2021). <a href="https://www.theamazonwewant.org">Amazon Assessment Report</a>. Population, Indigenous peoples, forest loss and tipping-point ranges.</li>
+      <li>INPE. <a href="http://terrabrasilis.dpi.inpe.br">PRODES annual deforestation estimates</a>, Brazilian Legal Amazon.</li>
+      <li>Lovejoy, T. and Nobre, C. (2018). Amazon Tipping Point. <i>Science Advances</i>.</li>
+      <li>ter Steege, H. et al. (2013). Hyperdominance in the Amazonian tree flora. <i>Science</i>. Tree species and tree count estimates.</li>
+      <li><a href="https://www.raisg.org">RAISG</a>, Amazon Geo-referenced Socio-Environmental Information Network. Protected areas and Indigenous territories.</li>
+      <li><a href="https://amazonia.mapbiomas.org">MapBiomas Amazonía</a>. Land-cover change across the basin.</li>
+      <li><a href="https://www.worldwildlife.org/places/amazon">WWF, Amazon</a>. Species counts and basin overview.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Canopy to Current · Biodiversity in the Amazon Basin</span><a href="#top">↑ Back to top</a></div>
+</footer>
+
+<script>
+(function () {
+  /* hero canopy */
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function canopy(id, base, rmin, rmax, seed) {
+    var g = document.getElementById(id), r = rng(seed), x = -20, html = '';
+    while (x < 1230) {
+      var rad = rmin + r() * (rmax - rmin);
+      html += '<circle cx="' + x.toFixed(0) + '" cy="' + (base + r() * 14 - 7).toFixed(0) + '" r="' + rad.toFixed(0) + '"/>';
+      x += rad * 1.15;
+    }
+    html += '<rect x="0" y="' + base + '" width="1200" height="' + (192 - base) + '"/>';
+    g.innerHTML = html;
+  }
+  canopy('far', 86, 22, 40, 11);
+  canopy('mid', 118, 22, 38, 29);
+  canopy('near', 168, 14, 26, 47);
+
+  /* layers */
+  var layers = [
+    { n: 'Emergent', h: '40–60 m', t: 'Giants above the roof', p: 'A few tall trees, such as kapok and Brazil nut, rise above the main canopy into open sun and wind.', l: ['Harpy eagles nest here', 'Scarlet macaws roost and feed in emergent crowns', 'Trees up here are the oldest and slowest to replace'] },
+    { n: 'Canopy', h: '25–40 m', t: 'The living roof', p: 'A near-continuous layer of leaves catches most of the sunlight and holds a large share of the forest’s animals.', l: ['Monkeys, sloths and toucans spend their lives here', 'Orchids and bromeliads grow on branches and hold small pools of water', 'Fruit and flowers feed animals across the forest'] },
+    { n: 'Understory', h: '5–20 m', t: 'Shade and shelter', p: 'Little sunlight gets through, so plants here have large leaves and grow slowly while they wait for a gap.', l: ['Young trees wait for a fallen giant to open the roof', 'Many frogs, snakes and insects hunt in this dim zone', 'Palms and shrubs fruit for animals below'] },
+    { n: 'Forest floor', h: '0–5 m', t: 'Where the forest recycles', p: 'Fallen leaves and wood are broken down fast by fungi and insects, passing nutrients back to the trees.', l: ['Jaguars, tapirs and peccaries move through the leaf litter', 'Fungi and termites do most of the recycling', 'Soil is thin, so most nutrients are held in living plants'] },
+    { n: 'River and flooded forest', h: 'Seasonal flood', t: 'Where fish eat fruit', p: 'Each year rivers rise into the forest, and fish swim among tree trunks feeding on fruit and seeds.', l: ['Arapaima, tambaqui and piranhas use flooded forest', 'Pink river dolphins and giant otters hunt among the trunks', 'Seed dispersal by fish helps the forest renew itself'] }
+  ];
+  var stack = document.getElementById('stack'), panel = document.getElementById('panel');
+  function show(i) {
+    var L = layers[i];
+    Array.prototype.forEach.call(stack.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    panel.innerHTML = '<h3>' + L.t + '</h3><div class="depth">' + L.n + ' · ' + L.h + '</div><p>' + L.p + '</p><ul>' + L.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  }
+  layers.forEach(function (L, i) {
+    var b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.innerHTML = '<strong>' + L.n + '</strong><small>' + L.h + '</small>';
+    b.addEventListener('click', function () { show(i); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); var j = (i + d + layers.length) % layers.length; show(j); stack.children[j].focus(); }
+    });
+    stack.appendChild(b);
+  });
+  show(0);
+
+  /* pressure cards */
+  var icons = {
+    cow: '<path d="M4 9h13l3 3v4h-2v3h-2v-3H8v3H6v-3H4zM6 9V6h3v3" />',
+    fire: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" />',
+    gold: '<path d="M3 18l3-8h12l3 8zM8 10l1-4h6l1 4" />',
+    road: '<path d="M9 3L5 21M15 3l4 18M12 5v3M12 11v3M12 17v3" />',
+    saw: '<path d="M4 18h16M6 18V9a6 6 0 0 1 12 0v9M10 18v-6M14 18v-6" />',
+    bird: '<path d="M3 14c4-1 6-4 8-8 1 3 3 4 7 4-1 3-3 5-6 6l-2 4-2-4c-2 0-4-1-5-2z" />'
+  };
+  var cards = [
+    ['cow', 'Pasture and crops', 'Cleared for cattle', 'Cattle pasture is the largest single use of cleared Amazon land. Soy and other crops add to the pressure.'],
+    ['fire', 'Fire and drought', 'Fire out of control', 'Fire is a cheap way to clear land. In dry years it escapes into standing forest, and longer dry seasons make forest easier to burn.'],
+    ['gold', 'Gold mining', 'Mercury in the river', 'Informal gold mining uses mercury that enters rivers and builds up in the fish that riverside communities eat.'],
+    ['road', 'Roads and dams', 'Doors into the forest', 'Most clearing happens close to roads, which open remote forest. Dams block fish migrations and drown forest upstream.'],
+    ['saw', 'Logging', 'Thinned from within', 'Selective logging, often illegal, opens the canopy and leaves forest drier and more prone to fire even when it is not cleared.'],
+    ['bird', 'Wildlife trade', 'Taken from the wild', 'Parrots and turtles are taken for pets and food. Jaguar parts are traded in some countries.']
+  ];
+  var cwrap = document.getElementById('cards');
+  cards.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'card'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="inner"><span class="face front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[c[0]] + '</svg><span><h3>' + c[1] + '</h3></span><span class="flip">Flip →</span></span><span class="face back"><h3>' + c[2] + '</h3><p>' + c[3] + '</p></span></span>';
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+    cwrap.appendChild(b);
+  });
+
+  /* chart */
+  var data = [[2004, 27.8], [2008, 12.9], [2012, 4.6], [2015, 6.2], [2018, 7.5], [2019, 10.1], [2020, 10.9], [2021, 13.0], [2022, 11.6]];
+  var svg = document.getElementById('chart'), NS = 'http://www.w3.org/2000/svg';
+  var x0 = 46, x1 = 630, yb = 270, yt = 20, max = 30, step = (x1 - x0) / data.length, bw = Math.min(46, step * 0.66), out = '';
+  [0, 10, 20, 30].forEach(function (v) {
+    var y = yb - (v / max) * (yb - yt);
+    out += '<line class="grid" x1="' + x0 + '" x2="' + x1 + '" y1="' + y + '" y2="' + y + '"/><text class="t" x="' + (x0 - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>';
+  });
+  data.forEach(function (d, i) {
+    var h = (d[1] / max) * (yb - yt), x = x0 + step * i + (step - bw) / 2, y = yb - h;
+    var cls = d[1] === 27.8 ? 'b-hi' : d[1] === 4.6 ? 'b-lo' : 'b-mid';
+    out += '<rect class="' + cls + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3"/>';
+    out += '<text class="tv" x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + d[1].toFixed(1) + '</text>';
+    out += '<text class="t" x="' + (x + bw / 2).toFixed(1) + '" y="' + (yb + 18) + '" text-anchor="middle">' + d[0] + '</text>';
+  });
+  out += '<text class="t" x="' + x0 + '" y="' + (yt - 6) + '">thousand km² per year</text>';
+  svg.innerHTML = out;
+
+  /* carousel */
+  var rail = document.getElementById('rail');
+  function move(dir) { rail.scrollBy({ left: dir * Math.min(rail.clientWidth * 0.85, 340), behavior: 'smooth' }); }
+  document.getElementById('prev').addEventListener('click', function () { move(-1); });
+  document.getElementById('next').addEventListener('click', function () { move(1); });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+  });
+})();
+</script>
+
+</body></html>
